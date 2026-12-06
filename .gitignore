@@ -1,0 +1,11 @@
+node_modules/
+data/
+data_pre_final_*/
+.env
+.env.local
+*.log
+.DS_Store
+dist/
+*.zip
+.qa-final*/
+.tmp-*

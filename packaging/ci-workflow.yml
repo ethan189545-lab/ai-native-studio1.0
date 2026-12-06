@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    name: Syntax check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check all JS/MJS files
+        shell: pwsh
+        run: |
+          $failed = 0
+          Get-ChildItem -Recurse -File -Include *.mjs, *.js |
+            Where-Object { $_.FullName -notmatch '\\node_modules\\|\\dist\\|\\data\\' } |
+            ForEach-Object {
+              node --check $_.FullName
+              if ($LASTEXITCODE -ne 0) { $failed++; Write-Host "FAIL $($_.FullName)" }
+            }
+          if ($failed -gt 0) { exit 1 }
+
+  boot:
+    name: Offline boot smoke
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Boot server and check /api/health
+        shell: pwsh
+        run: |
+          Copy-Item .env.example .env
+          $env:PORT = '8788'
+          $proc = Start-Process -FilePath node -ArgumentList 'server.mjs' -PassThru -RedirectStandardOutput server.out.log -RedirectStandardError server.err.log
+          Start-Sleep -Seconds 5
+          try {
+            $r = Invoke-WebRequest 'http://127.0.0.1:8788/api/health' -UseBasicParsing -TimeoutSec 10
+            Write-Host "health: $($r.StatusCode)"
+            if ($r.StatusCode -ne 200) { exit 1 }
+          } catch {
+            Write-Host $_.Exception.Message
+            Get-Content server.out.log -ErrorAction SilentlyContinue
+            Get-Content server.err.log -ErrorAction SilentlyContinue
+            exit 1
+          } finally {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+          }
+
+  package:
+    name: Build Windows installer
+    runs-on: windows-latest
+    needs: [syntax, boot]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build portable installer
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build-portable.ps1 -NodeExe (Get-Command node).Source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Native-Studio-win-x64
+          path: dist/*.zip

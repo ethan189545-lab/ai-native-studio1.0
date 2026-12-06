@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI Native Studio">
+  <title>AI Native Studio</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7bff" />
+      <stop offset="0.52" stop-color="#5aa9ff" />
+      <stop offset="1" stop-color="#45e3c4" />
+    </linearGradient>
+    <linearGradient id="ink" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.72" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.18" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+  <rect width="512" height="512" rx="116" fill="url(#glow)" />
+  <circle cx="412" cy="96" r="128" fill="#ffffff" opacity="0.08" />
+  <circle cx="84" cy="440" r="160" fill="#0b0d13" opacity="0.1" />
+  <text
+    x="256"
+    y="338"
+    text-anchor="middle"
+    font-family="'Segoe UI', 'Segoe UI Variable Display', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif"
+    font-size="228"
+    font-weight="800"
+    letter-spacing="-14"
+    fill="url(#ink)"
+  >AN</text>
+</svg>

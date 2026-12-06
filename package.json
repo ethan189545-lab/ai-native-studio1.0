@@ -1,0 +1,17 @@
+{
+  "name": "ai-native-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Native Studio · 原生智能工作台 — 本地运行、零依赖、多模型编排的 AI Native 产品原型",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "probe": "node scripts/probe.mjs",
+    "seed": "node scripts/seed.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "baseURLEnv": "NLP_BASE_URL",
+  "defaultProfile": "balanced",
+  "profiles": [
+    { "id": "quality", "label": "质量优先", "description": "规划与审查用最强模型，成本最高" },
+    { "id": "balanced", "label": "均衡", "description": "规划用强模型、执行用快模型（推荐）" },
+    { "id": "speed", "label": "速度优先", "description": "低延迟链路，适合轻量任务" },
+    { "id": "cost", "label": "成本优先", "description": "经济模型 + 激进降级" }
+  ],
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "vendor": "DeepSeek",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "accent": "#4D7CFE",
+      "note": "推理与代码主力；流式、工具调用已验证",
+      "models": [
+        { "id": "deepseek-v4.1-flash", "label": "DeepSeek V4.1 Flash", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.28, "out": 1.10 }, "speed": "fast", "tier": "主力" },
+        { "id": "deepseek-v4-flash", "label": "DeepSeek V4 Flash", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 0.30, "out": 1.20 }, "speed": "fast", "tier": "均衡" },
+        { "id": "deepseek-v4-1-flash-economy-261017", "label": "DeepSeek V4.1 Flash Economy", "contextWindow": 262144, "maxOutput": 16384, "supports": ["chat", "stream", "tools"], "price": { "in": 0.14, "out": 0.55 }, "speed": "fast", "tier": "经济" }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "keyEnv": "CHATGPT_API_KEY",
+      "accent": "#10A37F",
+      "note": "复杂推理与多模态；工具调用、流式已验证",
+      "models": [
+        { "id": "gpt-6.2-sol", "label": "GPT-6.2 Sol", "contextWindow": 400000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision", "json"], "price": { "in": 1.25, "out": 10.00 }, "speed": "medium", "tier": "旗舰" },
+        { "id": "gpt-6.2-astra", "label": "GPT-6.2 Astra", "contextWindow": 400000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 1.60, "out": 12.00 }, "speed": "medium", "tier": "旗舰" },
+        { "id": "gpt-6.1-sol", "label": "GPT-6.1 Sol", "contextWindow": 400000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 1.10, "out": 8.80 }, "speed": "medium", "tier": "均衡" },
+        { "id": "gpt-5.6-sol", "label": "GPT-5.6 Sol", "contextWindow": 400000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.90, "out": 7.20 }, "speed": "fast", "tier": "经济" },
+        { "id": "codex-auto-review", "label": "Codex Auto Review", "contextWindow": 400000, "maxOutput": 16384, "supports": ["chat", "stream", "tools"], "price": { "in": 0.50, "out": 2.00 }, "speed": "fast", "tier": "审查" }
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "keyEnv": "CLAUDE_API_KEY",
+      "accent": "#D97757",
+      "restricted": true,
+      "note": "该分组 Key 限定 Claude Code 官方客户端；直连网关返回 403，默认路由自动跳过",
+      "models": [
+        { "id": "claude-opus-5", "label": "Claude Opus 5", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 5.00, "out": 25.00 }, "speed": "slow", "tier": "旗舰" },
+        { "id": "claude-sonnet-5", "label": "Claude Sonnet 5", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 3.00, "out": 15.00 }, "speed": "medium", "tier": "主力" },
+        { "id": "claude-haiku-4-5", "label": "Claude Haiku 4.5", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 1.00, "out": 5.00 }, "speed": "fast", "tier": "经济" },
+        { "id": "claude-fable-5-1", "label": "Claude Fable 5.1", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 3.00, "out": 15.00 }, "speed": "medium", "tier": "创意" },
+        { "id": "claude-sonnet-4-6", "label": "Claude Sonnet 4.6", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 2.60, "out": 13.00 }, "speed": "medium", "tier": "均衡" },
+        { "id": "claude-opus-5-5", "label": "Claude Opus 5.5", "contextWindow": 200000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 5.50, "out": 27.00 }, "speed": "slow", "tier": "旗舰" }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "vendor": "Google",
+      "keyEnv": "GEMINI_API_KEY",
+      "accent": "#4285F4",
+      "note": "超长上下文与多模态；近期上游偶发限流",
+      "models": [
+        { "id": "gemini-4-neon", "label": "Gemini 4 Neon", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.60, "out": 2.40 }, "speed": "fast", "tier": "主力" },
+        { "id": "gemini-4-argon", "label": "Gemini 4 Argon", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.75, "out": 3.00 }, "speed": "fast", "tier": "均衡" },
+        { "id": "gemini-4-carbon", "label": "Gemini 4 Carbon", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.40, "out": 1.60 }, "speed": "fast", "tier": "经济" },
+        { "id": "gemini-4-hydrogen", "label": "Gemini 4 Hydrogen", "contextWindow": 1048576, "maxOutput": 32768, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.55, "out": 2.20 }, "speed": "fast", "tier": "均衡" },
+        { "id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash", "contextWindow": 1048576, "maxOutput": 16384, "supports": ["chat", "stream", "tools", "vision"], "price": { "in": 0.30, "out": 1.20 }, "speed": "fast", "tier": "经济" }
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "vendor": "xAI",
+      "keyEnv": "GROK_API_KEY",
+      "accent": "#B7A9FF",
+      "note": "对话 + 图像生成；模型名以 /models 为准",
+      "models": [
+        { "id": "grok-4.6", "label": "Grok 4.6", "contextWindow": 256000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 2.00, "out": 10.00 }, "speed": "medium", "tier": "旗舰" },
+        { "id": "grok-4.5", "label": "Grok 4.5", "contextWindow": 256000, "maxOutput": 32768, "supports": ["chat", "stream", "tools"], "price": { "in": 2.00, "out": 10.00 }, "speed": "medium", "tier": "主力" },
+        { "id": "grok-imagine-image-2.0", "label": "Grok Imagine 2.0（图像）", "contextWindow": 0, "maxOutput": 0, "supports": ["image-gen"], "price": { "in": 0, "out": 0 }, "speed": "medium", "tier": "图像" },
+        { "id": "grok-imagine-image-quality", "label": "Grok Imagine Quality（图像）", "contextWindow": 0, "maxOutput": 0, "supports": ["image-gen"], "price": { "in": 0, "out": 0 }, "speed": "slow", "tier": "图像" }
+      ]
+    }
+  ],
+  "roles": {
+    "planner": {
+      "quality": [["chatgpt", "gpt-6.2-sol"], ["chatgpt", "gpt-6.1-sol"], ["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["chatgpt", "gpt-6.2-sol"], ["deepseek", "deepseek-v4.1-flash"], ["gemini", "gemini-4-neon"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"], ["gemini", "gemini-3.8-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"], ["deepseek", "deepseek-v4.1-flash"]]
+    },
+    "executor": {
+      "quality": [["chatgpt", "gpt-6.2-sol"], ["chatgpt", "gpt-6.1-sol"], ["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["deepseek", "deepseek-v4.1-flash"], ["chatgpt", "gpt-5.6-sol"], ["gemini", "gemini-4-neon"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"], ["gemini", "gemini-3.8-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "critic": {
+      "quality": [["chatgpt", "gpt-6.2-astra"], ["chatgpt", "gpt-6.2-sol"], ["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["chatgpt", "gpt-6.2-sol"], ["deepseek", "deepseek-v4.1-flash"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "composer": {
+      "quality": [["deepseek", "deepseek-v4.1-flash"], ["chatgpt", "gpt-6.2-sol"]],
+      "balanced": [["deepseek", "deepseek-v4.1-flash"], ["chatgpt", "gpt-5.6-sol"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "subagent": {
+      "quality": [["chatgpt", "gpt-6.2-sol"], ["chatgpt", "gpt-6.1-sol"], ["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["deepseek", "deepseek-v4.1-flash"], ["chatgpt", "gpt-5.6-sol"], ["gemini", "gemini-4-neon"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "memory": {
+      "quality": [["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["deepseek", "deepseek-v4-1-flash-economy-261017"], ["deepseek", "deepseek-v4.1-flash"]],
+      "speed": [["deepseek", "deepseek-v4-1-flash-economy-261017"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "evalJudge": {
+      "quality": [["chatgpt", "gpt-6.2-sol"]],
+      "balanced": [["deepseek", "deepseek-v4.1-flash"]],
+      "speed": [["deepseek", "deepseek-v4.1-flash"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "reranker": {
+      "quality": [["deepseek", "deepseek-v4.1-flash"]],
+      "balanced": [["deepseek", "deepseek-v4-1-flash-economy-261017"]],
+      "speed": [["deepseek", "deepseek-v4-1-flash-economy-261017"]],
+      "cost": [["deepseek", "deepseek-v4-1-flash-economy-261017"]]
+    },
+    "image": {
+      "quality": [["grok", "grok-imagine-image-quality"]],
+      "balanced": [["grok", "grok-imagine-image-2.0"]],
+      "speed": [["grok", "grok-imagine-image-2.0"]],
+      "cost": [["grok", "grok-imagine-image-2.0"]]
+    }
+  }
+}

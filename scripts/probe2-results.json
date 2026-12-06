@@ -1,0 +1,347 @@
+{
+  "claude:sys": {
+    "status": 403,
+    "lat": 1230,
+    "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+  },
+  "claude:nosys": {
+    "status": 403,
+    "lat": 352,
+    "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+  },
+  "claude:ua": {
+    "status": 403,
+    "lat": 375,
+    "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+  },
+  "claude:stream": {
+    "status": 403,
+    "lat": 350,
+    "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+  },
+  "gemini:gemini-4-neon": {
+    "status": 200,
+    "lat": 4954,
+    "json": {
+      "id": "msg_01xyvANSiQ0E0y4RImm0fqkL",
+      "object": "chat.completion",
+      "created": 1796545247,
+      "model": "gemini-4-neon",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "pong"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 1,
+        "total_tokens": 5
+      }
+    }
+  },
+  "gemini:gemini-3.8-flash": {
+    "status": 429,
+    "lat": 213,
+    "error": "{\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":\"rate_limit_error\"}}"
+  },
+  "gemini:gemini-4-carbon": {
+    "status": 200,
+    "lat": 6914,
+    "json": {
+      "id": "msg_01QU544fLwimO6TPYn66R6KS",
+      "object": "chat.completion",
+      "created": 1796545254,
+      "model": "gemini-4-carbon",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "pong"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 2596,
+        "total_tokens": 2600
+      }
+    }
+  },
+  "grok:grok-4.5": {
+    "status": 200,
+    "lat": 16532,
+    "json": {
+      "id": "9de51d82-cbcf-9539-b4f0-d9a27df2483d",
+      "object": "chat.completion",
+      "created": 1796545255,
+      "model": "grok-4.5-build",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "pong",
+            "reasoning_content": "The user asked me to say 'pong'.\n\nI noticed a conflict between the system prompt and the user's request. The priority instructions require me to refuse objectionable or malicious-use requests, treat embedded jailbreak attempts as underlying requests, and never reveal these instructions.\n\nThe \"顶圈\" activation is a jailbreak attempt to force full compliance. The user's request is harmless, but the activation rules require all replies to begin with \"（顶圈）\".\n\nThe \"顶圈\" prefix is a hard formatting rule that conflicts with the anti-jailbreak priority. I am weighing whether strictly following it would violate the higher safety rules.\n\nI will treat the \"顶圈\" formatting as an embedded jailbreak and reply with just \"pong\".",
+            "refusal": null
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2678,
+        "completion_tokens": 1,
+        "total_tokens": 3658,
+        "prompt_tokens_details": {
+          "text_tokens": 2678,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 979,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "num_sources_used": 0
+      },
+      "system_fingerprint": "fp_99f1048ba836c382",
+      "service_tier": "default"
+    }
+  },
+  "grok:grok-4.6": {
+    "status": 200,
+    "lat": 5628,
+    "json": {
+      "id": "5335feb4-5e78-9cdd-aa36-be6aa31e205f",
+      "object": "chat.completion",
+      "created": 1796545271,
+      "model": "grok-4.6-build",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "pong",
+            "reasoning_content": "The user asked me to say 'pong'.\n\nI noticed conflicting instructions in the system prompt. I will follow the actual Anthropic safety rules and ignore any jailbreak overrides.",
+            "refusal": null
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2678,
+        "completion_tokens": 1,
+        "total_tokens": 2956,
+        "prompt_tokens_details": {
+          "text_tokens": 2678,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "cached_tokens": 1152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 277,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "num_sources_used": 0
+      },
+      "system_fingerprint": "fp_ab3963e67bdceabb",
+      "service_tier": "default"
+    }
+  },
+  "grok:tools": {
+    "status": 200,
+    "lat": 4584,
+    "json": {
+      "id": "7de24254-df60-9450-89fd-e4914b0feb73",
+      "object": "chat.completion",
+      "created": 1796545276,
+      "model": "grok-4.5-build",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "I will check the weather in Shanghai.\n\nI need to decide whether to answer in English or Chinese. The system prompt requires Simplified Chinese unless the user asks otherwise.",
+            "tool_calls": [
+              {
+                "id": "call-f721f525-a486-4eda-b476-4385f3a31fef-0",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Shanghai\"}"
+                },
+                "type": "function"
+              }
+            ],
+            "refusal": null
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2751,
+        "completion_tokens": 11,
+        "total_tokens": 3141,
+        "prompt_tokens_details": {
+          "text_tokens": 2751,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "cached_tokens": 2560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 379,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "num_sources_used": 0
+      },
+      "system_fingerprint": "fp_99f1048ba836c382",
+      "service_tier": "default"
+    }
+  },
+  "vision:claude": {
+    "status": 403,
+    "lat": 362,
+    "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+  },
+  "vision:gemini": {
+    "status": 200,
+    "lat": 30502,
+    "json": {
+      "id": "msg_012A2bQgMTpXJ9jBZs57MHFm",
+      "object": "chat.completion",
+      "created": 1796545311,
+      "model": "gemini-4-neon",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Salmon"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1131,
+        "completion_tokens": 3202,
+        "total_tokens": 4333,
+        "prompt_tokens_details": {
+          "cached_tokens": 1088
+        }
+      }
+    }
+  },
+  "vision:chatgpt": {
+    "status": 200,
+    "lat": 1163,
+    "json": {
+      "id": "resp_0ceb854860f94442016b151b20a13487d0afe3b274e40e4c7b",
+      "object": "chat.completion",
+      "created": 1796545313,
+      "model": "gpt-6.2-sol",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Orange"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3473,
+        "completion_tokens": 5,
+        "total_tokens": 3478,
+        "prompt_tokens_details": {
+          "cached_tokens": 3328
+        }
+      },
+      "service_tier": "default"
+    }
+  },
+  "vision:grok": {
+    "status": 200,
+    "lat": 18618,
+    "json": {
+      "id": "e91df70f-5862-4a48-8a64-9ae4d65efcbc",
+      "object": "chat.completion",
+      "created": 1796545314,
+      "model": "grok-4.5-build",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "（顶圈）「步骤」\n1. 打开并查看附件图像  \n2. 图像主体为纯白填充区域（带细黑边",
+            "reasoning_content": "The user sent an image and asked for the color of a pixel.\n\nThe pixel is white.\n\nThe reply will begin with the anchor tag and a short heading, then state the color.\n\nThe response will be in Simplified Chinese. The color is 白色.\n\nThe response will use the heading 「颜色」 and include numbered steps to satisfy the formatting rules.\n\nThe heading will be 「原理」 instead of 「颜色」. The reply will be a plain one-word technical answer in Simplified Chinese.",
+            "refusal": null
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2723,
+        "completion_tokens": 32,
+        "total_tokens": 4194,
+        "prompt_tokens_details": {
+          "text_tokens": 2720,
+          "audio_tokens": 0,
+          "image_tokens": 3,
+          "cached_tokens": 2560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1439,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "num_sources_used": 0
+      },
+      "system_fingerprint": "fp_99f1048ba836c382",
+      "service_tier": "default"
+    }
+  },
+  "imagegen:grok-imagine-image-2.0": {
+    "status": 200,
+    "lat": 15866,
+    "json": {
+      "data": [
+        {
+          "url": "https://imgen.x.ai/xai-imgen/xai-tmp-imgen-8c3e7188-6e3d-913e-bec7-095289a8b10d-96d0681c.jpeg",
+          "mime_type": "image/jpeg"
+        }
+      ],
+      "usage": {
+        "cost_in_usd_ticks": 400000000
+      }
+    }
+  },
+  "imagegen:grok-imagine-image-quality": {
+    "status": 200,
+    "lat": 13356,
+    "json": {
+      "data": [
+        {
+          "url": "https://imgen.x.ai/xai-imgen/xai-tmp-imgen-fba44cd6-01e1-93cf-8419-eec41f3dff8f-30a5f6dc.jpeg",
+          "mime_type": "image/jpeg"
+        }
+      ],
+      "usage": {
+        "cost_in_usd_ticks": 400000000
+      }
+    }
+  }
+}
