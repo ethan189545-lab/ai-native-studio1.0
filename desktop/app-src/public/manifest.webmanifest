@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "AI Native Studio · 原生智能工作台",
+  "short_name": "AI Native",
+  "description": "本地运行、多模型编排的 AI Native 工作台：Agent 执行、知识库、评测可观测与手机控制。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#07090E",
+  "theme_color": "#080A0F",
+  "categories": ["productivity", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

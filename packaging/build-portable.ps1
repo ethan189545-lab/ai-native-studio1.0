@@ -1,4 +1,4 @@
-# Build Windows portable installer (bundled Node runtime)
+﻿# Build Windows portable installer (bundled Node runtime)
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build-portable.ps1
 param(
   [string]$Version = '1.0.0',

@@ -99,34 +99,50 @@ AI Native Studio 把这套理念做成了一个**可双击运行的本地产品�
 
 ## 3. 快速开始
 
-### 3.0 Windows 一键安装包（推荐普通用户）
+### 3.0 桌面 App 安装（推荐普通用户，无需浏览器）
 
-从 **GitHub Releases** 下载 `AI-Native-Studio-1.0.0-win-x64.zip`（约 36MB，已内置 Node 运行时，无需安装 Node.js）：
+> **桌面版是原生 App 窗口**：双击打开独立应用（Electron 内置窗口 + 本地后端），不是浏览器网页。
 
-1. 解压 ZIP
-2. 双击 **`安装.cmd`**（默认安装到 `%LOCALAPPDATA%\AI Native Studio`，创建桌面/开始菜单快捷方式）
-3. 双击安装目录里的 **`配置密钥.cmd`** 填入 API Key
-4. 从桌面快捷方式启动，浏览器打开 <http://127.0.0.1:8787>
+| 平台 / 形态 | 版本 | 下载（GitHub Releases） | 安装 |
+|---|---|---|---|
+| **Windows 10/11 x64 · 桌面客户端** | **v1.1** | `AI-Native-Studio-1.0.0-Setup.exe`（或 `...Windows-Client.zip`） | 双击安装 → 桌面 App 窗口 |
+| **Linux x64 · 网页版** | **v1.1** | `AI-Native-Studio-1.1-linux-web-x64.tar.gz` | 解压 → `bash install-web.sh`（内置 Node） |
+| **Linux x64 · 桌面客户端** | v1.2（计划） | `AI-Native-Studio-1.2-linux-x64.tar.gz` | 解压 → `bash install-linux.sh` |
+| **macOS · 网页版** | v1.2（计划） | `AI-Native-Studio-1.2-macos-web-x64.tar.gz` | 解压 → `bash start.sh` |
+| **macOS · 桌面客户端** | v1.3（计划） | `AI-Native-Studio-1.3-macos.tar.gz` | 拖入「应用程序」打开 |
 
-也可以不安装，直接双击 ZIP 内的 `run.cmd` 绿色运行。详细说明见 [packaging/README-PORTABLE.md](packaging/README-PORTABLE.md)。
+下载页：<https://github.com/ethan189545-lab/ai-native-studio1.0/releases>
 
-自行构建安装包：
+安装后：
+1. 首次启动会自动生成配置文件：
+   - Windows 桌面版：`%APPDATA%\AI Native Studio\.env`
+   - Linux 网页版：`~/.local/share/ai-native-studio-web/.env`
+   - 源码/Web 模式：项目根目录 `.env`
+2. 填入你的 OpenAI 兼容网关 API Key（或使用 `COMPAT_*` 自定义网关），重启即可。
+3. 桌面版数据保存在用户数据目录 `data/`，网页版在项目/安装目录 `data/`。
+
+桌面版详细说明见 [desktop/README-DESKTOP.md](desktop/README-DESKTOP.md)。
+
+自行构建：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build-portable.ps1
+npm install
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build-win-client.ps1     # Windows 客户端 + Setup.exe + 便携包
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build-web-linux.ps1    # Linux 网页版（内置 Node）
 ```
+
+> Web 模式（浏览器/手机访问）仍可用：`node server.mjs` 或 `bash start.sh`。
 
 ### 3.1 环境要求
 
 | 项目 | 要求 | 说明 |
 |---|---|---|
-| 操作系统 | Windows 10/11 x64 | 手机控制依赖 Windows 下的 `adb.exe`；服务端本身跨平台 |
-| Node.js | **22 或更高**（本机 v26） | 检查：`node -v`；安装：<https://nodejs.org/> |
-| 浏览器 | Edge / Chrome 最新版 | 需要 ES Modules、SSE、fetch stream |
-| 模型 Key | 任意 OpenAI 兼容网关的 Key（示例为 11NLP 的 5 组：DeepSeek / ChatGPT / Claude / Gemini / Grok） | 配置在项目根目录 `.env`；缺哪组就自动跳过哪家 |
-| 可选 | Android 手机 + USB 数据线 + `adb.exe` | 仅"手机控制"功能需要；无手机也可正常使用其他功能 |
+| 操作系统 | Windows 10/11 x64；Linux x64；macOS 12+ | 安装包内置 Electron + Node 后端，普通用户无需 Node.js |
+| Node.js（仅源码/Web 模式） | **22 或更高** | 检查：`node -v`；安装：<https://nodejs.org/> |
+| 模型 Key | 任意 OpenAI 兼容网关的 Key（示例为 11NLP 的 5 组：DeepSeek / ChatGPT / Claude / Gemini / Grok） | 桌面版在用户数据目录 `.env` 配置；缺哪组就自动跳过哪家 |
+| 可选 | Android 手机 + `adb` | 仅"手机控制"功能需要；无手机也可正常使用其他功能 |
 
-> 本项目**零 npm 依赖**，不需要 `npm install`，下载/解压即可运行。
+> **运行时零 npm 依赖**（桌面版已打包 Electron，源码/Web 模式无需 `npm install`）；`npm install` 只用于构建桌面安装包。
 
 ### 3.2 配置模型 Key（`.env`）
 
@@ -179,15 +195,19 @@ node scripts/seed.mjs
 - 种子包括：知识库集合「AI Native 能力框架」+ 3 篇文档（供 RAG 引用）、4 条评测用例、
   3 条全局记忆、1 个示例自定义 HTTP 工具；首次执行还会初始化系统默认提示词与设置。
 
-### 3.4 启动服务
+### 3.4 启动（源码 / Web 模式）
 
-方式一（推荐，双击）：在文件资源管理器中双击 **`start.cmd`**。
+桌面 App 用户无需本节，直接双击「AI Native Studio」快捷方式即可。
 
-方式二（命令行）：
+方式一（Windows 双击）：文件资源管理器中双击 **`start.cmd`**。
+
+方式二（命令行，跨平台）：
 
 ```powershell
-node server.mjs
+node server.mjs        # 或 ./start.sh（Linux/macOS）
 ```
+
+启动后浏览器访问 <http://127.0.0.1:8787>（Web 模式）；手机同 Wi-Fi 可访问局域网地址。
 
 启动后控制台会打印本地地址、局域网地址与各供应商 Key 状态：
 
@@ -593,7 +613,29 @@ scrcpy 自带 `adb.exe`）并开启 USB 调试后刷新即可。
 
 ---
 
-## 14. 参与贡献与开源
+## 14. 全球使用与网络（Bring Your Own Model）
+
+项目**不绑定任何一家模型网关**，默认配置只是示例。全球用户可用任意 OpenAI 兼容 API：
+
+```dotenv
+# 方式一：直接替换主网关（模型清单可在 src/config/models.json 调整）
+NLP_BASE_URL=https://api.openai.com/v1
+CHATGPT_API_KEY=sk-...
+
+# 方式二：额外挂一个自定义网关作为兜底（OpenAI / OpenRouter / Groq / Together / 自建 OneAPI）
+COMPAT_BASE_URL=https://api.openai.com/v1
+COMPAT_API_KEY=sk-...
+COMPAT_MODELS=gpt-4o-mini,gpt-4o
+
+# 方式三：需要代理访问时（模型调用与联网搜索都会走代理）
+PROXY_URL=http://127.0.0.1:7890
+```
+
+- `COMPAT_*` 会自动追加到所有对话角色（规划/执行/审查/撰写/子代理/记忆/评测）的路由链末尾，主网关不可用时自动降级到它。
+- 联网搜索使用公开引擎（中文 360/百度 + Bing 自动回退，无需 Key）；区域网络受限时可能降级，可在设置页确认搜索状态。
+- 云电脑/远程主机通过 SSH 接入（`ANS_SSH_PATH` 可指定 ssh 路径），手机访问走同一局域网。
+
+## 15. 参与贡献与开源
 
 - **License**：[MIT](LICENSE) —— 可自由使用、修改、分发、商用，保留版权声明即可。
 - **贡献**：阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，欢迎 Issue / PR（新工具、新模型供应商、新页面、评测用例）。

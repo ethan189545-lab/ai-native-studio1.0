@@ -1,4 +1,4 @@
-# Publish this repository to GitHub + create a Release with the Windows installer.
+﻿# Publish this repository to GitHub + create a Release with the Windows installer.
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File packaging\publish-github.ps1 `
 #     -Username <your-github-username> -Token <personal-access-token> [-RepoName ai-native-studio]

@@ -16,16 +16,16 @@
 - **手机控制**：ADB 截图/点击/滑动/打开 App；手机浏览器同 Wi-Fi 访问 + PWA
 - **消息集成**：飞书群机器人、企业微信群机器人、PushPlus / Server酱（个人微信）、通用 Webhook
 
-## 安装
+## 安装（Windows 桌面 App）
 
-下载 `AI-Native-Studio-1.0.0-win-x64.zip`（内置 Node 运行时）：
+下载 **`AI-Native-Studio-1.0.0-Setup.exe`**（Windows 10/11 x64，约 100MB+，内置 Electron 与 Node 运行时）：
 
-1. 解压
-2. 双击 **安装.cmd**（默认安装到 `%LOCALAPPDATA%\AI Native Studio`，创建桌面/开始菜单快捷方式）
-3. 双击 **配置密钥.cmd**，在 `.env` 填入你的 OpenAI 兼容网关 Key
-4. 从快捷方式启动，浏览器打开 http://127.0.0.1:8787
+1. 双击 `Setup.exe` 安装
+2. 桌面/开始菜单出现 **AI Native Studio**，双击打开原生应用窗口（不是浏览器网页）
+3. 首次启动自动生成配置：`%APPDATA%\AI Native Studio\.env`，填入你的 OpenAI 兼容网关 Key 后重启 App
+4. 数据保存在 `%APPDATA%\AI Native Studio\data`
 
-也可解压后直接双击 `run.cmd` 绿色运行；macOS/Linux 可 `node server.mjs`。
+同时提供 `AI-Native-Studio-1.0.0-win-x64.zip` 作为「Web/绿色版」（解压后双击 `run.cmd`，内置 Node，浏览器访问 http://127.0.0.1:8787），适合手机同 Wi-Fi 访问或不想安装桌面版的场景。
 
 ## 技术栈
 

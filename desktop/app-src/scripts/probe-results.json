@@ -1,0 +1,274 @@
+{
+  "base": "https://www.11nlp.com/v1",
+  "probedAt": "2026-12-06T08:19:23.492Z",
+  "providers": {
+    "Grok": {
+      "hasKey": true,
+      "models": {
+        "status": 200,
+        "lat": 1215,
+        "count": 5,
+        "ids": [
+          "grok-4.5",
+          "grok-4.6",
+          "grok-imagine",
+          "grok-imagine-image-2.0",
+          "grok-imagine-image-quality"
+        ]
+      },
+      "chat": {
+        "status": 404,
+        "lat": 229,
+        "content": null,
+        "finish": null,
+        "usage": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"grok-4\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "stream": null,
+      "tools": null,
+      "embed": {
+        "status": 404,
+        "lat": 236,
+        "dim": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"text-embedding-3-small\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "responses": null,
+      "vision": null,
+      "testModel": "grok-4",
+      "embedTried": [
+        "text-embedding-3-small",
+        "embedding-3"
+      ]
+    },
+    "Gemini": {
+      "hasKey": true,
+      "models": {
+        "status": 200,
+        "lat": 1244,
+        "count": 5,
+        "ids": [
+          "gemini-3.8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen",
+          "gemini-4-neon"
+        ]
+      },
+      "chat": {
+        "status": 502,
+        "lat": 264,
+        "content": null,
+        "finish": null,
+        "usage": null,
+        "error": "{\"error\":{\"message\":\"Upstream request failed（中文说明：上游模型请求失败，请稍后重试；持续出现请联系客服并提供请求编号。）\",\"type\":\"upstream_error\"}}"
+      },
+      "stream": null,
+      "tools": null,
+      "embed": {
+        "status": 404,
+        "lat": 251,
+        "dim": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"text-embedding-3-small\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "responses": null,
+      "vision": {
+        "status": 429,
+        "lat": 247,
+        "content": null,
+        "error": "{\"error\":{\"message\":\"All available accounts are currently rate-limited. Please retry later.\",\"type\":\"rate_limit_error\"}}"
+      },
+      "testModel": "gemini-3.8-flash",
+      "embedTried": [
+        "text-embedding-3-small",
+        "embedding-3"
+      ]
+    },
+    "Claude": {
+      "hasKey": true,
+      "models": {
+        "status": 200,
+        "lat": 1232,
+        "count": 13,
+        "ids": [
+          "claude-fable-5-1",
+          "claude-fable-5",
+          "claude-opus-5",
+          "claude-opus-4-8",
+          "claude-opus-4-7",
+          "claude-opus-4-6",
+          "claude-opus-5-5",
+          "claude-sonnet-4-6",
+          "claude-sonnet-5-5",
+          "claude-sonnet-5",
+          "claude-haiku-4-5",
+          "claude-haiku-5-5",
+          "11nlp-fable-5-2"
+        ]
+      },
+      "chat": {
+        "status": 403,
+        "lat": 715,
+        "content": null,
+        "finish": null,
+        "usage": null,
+        "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+      },
+      "stream": null,
+      "tools": null,
+      "embed": {
+        "status": 404,
+        "lat": 213,
+        "dim": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"text-embedding-3-small\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "responses": null,
+      "vision": {
+        "status": 403,
+        "lat": 415,
+        "content": null,
+        "error": "{\"error\":{\"message\":\"This request was rejected by the upstream content policy.\",\"type\":\"permission_error\"}}"
+      },
+      "testModel": "claude-haiku-4-5",
+      "embedTried": [
+        "text-embedding-3-small",
+        "embedding-3"
+      ]
+    },
+    "DeepSeek": {
+      "hasKey": true,
+      "models": {
+        "status": 200,
+        "lat": 1006,
+        "count": 6,
+        "ids": [
+          "deepseek-v4-flash",
+          "deepseek-v4.1-flash",
+          "deepseek-v4-1-flash-260910",
+          "deepseek-v4-1-flash-261017",
+          "deepseek-v4-1-flash-economy-261017",
+          "deepseek-v4-flash-ga-260731"
+        ]
+      },
+      "chat": {
+        "status": 200,
+        "lat": 1403,
+        "content": "pong",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 3,
+          "total_tokens": 49
+        }
+      },
+      "stream": {
+        "status": 200,
+        "lat": 1143,
+        "chunks": 4,
+        "sample": "data: {\"id\":\"resp_021796545166518560e028aa247c88653b281617e6aa89ab48454\",\"object\":\"chat.completion.chunk\",\"created\":1796545167,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reas"
+      },
+      "tools": {
+        "status": 200,
+        "lat": 1344,
+        "toolCalls": [
+          {
+            "name": "get_weather",
+            "args": "{\"city\": \"Shanghai\"}"
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "embed": {
+        "status": 404,
+        "lat": 240,
+        "dim": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"text-embedding-3-small\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "responses": null,
+      "vision": null,
+      "testModel": "deepseek-v4.1-flash",
+      "embedTried": [
+        "text-embedding-3-small",
+        "embedding-3"
+      ]
+    },
+    "ChatGPT": {
+      "hasKey": true,
+      "models": {
+        "status": 200,
+        "lat": 1208,
+        "count": 7,
+        "ids": [
+          "codex-auto-review",
+          "gpt-5.6-sol",
+          "gpt-6-astra",
+          "gpt-6-sol",
+          "gpt-6.1-sol",
+          "gpt-6.2-sol",
+          "gpt-6.2-astra"
+        ]
+      },
+      "chat": {
+        "status": 200,
+        "lat": 1241,
+        "content": "pong",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 3477,
+          "completion_tokens": 5,
+          "total_tokens": 3482
+        }
+      },
+      "stream": {
+        "status": 200,
+        "lat": 940,
+        "chunks": 3,
+        "sample": "data: {\"id\":\"resp_0dff94df39ebf6b8016b151a8ec23087d29a97ebd818de6d37\",\"object\":\"chat.completion.chunk\",\"created\":1796545167,\"model\":\"gpt-5.6-sol\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],"
+      },
+      "tools": {
+        "status": 200,
+        "lat": 5320,
+        "toolCalls": [
+          {
+            "name": "get_weather",
+            "args": "{\"city\":\"Shanghai\"}"
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "embed": {
+        "status": 404,
+        "lat": 194,
+        "dim": null,
+        "error": "{\"error\":{\"code\":\"model_not_found\",\"message\":\"Model \\\"text-embedding-3-small\\\" is not available for this group\",\"type\":\"invalid_request_error\"}}"
+      },
+      "responses": {
+        "status": 200,
+        "lat": 1642,
+        "keys": [
+          "input_transformations",
+          "id",
+          "object",
+          "created_at",
+          "completed_at",
+          "status",
+          "background",
+          "frequency_penalty",
+          "presence_penalty",
+          "moderation"
+        ]
+      },
+      "vision": null,
+      "testModel": "gpt-5.6-sol",
+      "embedTried": [
+        "text-embedding-3-small",
+        "embedding-3"
+      ]
+    }
+  },
+  "elapsedMs": 10814,
+  "localRelay": {
+    "status": 401,
+    "lat": 140,
+    "models": null
+  }
+}

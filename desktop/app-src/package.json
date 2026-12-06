@@ -1,0 +1,10 @@
+{
+  "name": "ai-native-studio",
+  "productName": "AI Native Studio",
+  "version": "1.0.0",
+  "description": "AI Native Studio - local-first multi-model AI Native company cockpit",
+  "main": "main.cjs",
+  "private": true,
+  "author": "AI Native Studio Contributors",
+  "license": "MIT"
+}

@@ -22,6 +22,18 @@ function loadDotEnv(file) {
   }
 }
 loadDotEnv(join(ROOT, '.env'));
+// 桌面 App 模式：Electron 把 .env 放在用户数据目录，并通过 ANS_ENV_FILE 传入
+if (process.env.ANS_ENV_FILE) loadDotEnv(process.env.ANS_ENV_FILE);
+
+// 全球网络支持：PROXY_URL 会同时设置 HTTP(S)_PROXY，并让 Node 内置 fetch 走代理
+if (process.env.PROXY_URL) {
+  const proxy = String(process.env.PROXY_URL).trim();
+  if (proxy) {
+    if (!process.env.HTTPS_PROXY) process.env.HTTPS_PROXY = proxy;
+    if (!process.env.HTTP_PROXY) process.env.HTTP_PROXY = proxy;
+    if (!process.env.NODE_USE_ENV_PROXY) process.env.NODE_USE_ENV_PROXY = '1';
+  }
+}
 
 const dataDir = process.env.ANS_DATA_DIR ? process.env.ANS_DATA_DIR : join(ROOT, 'data');
 mkdirSync(dataDir, { recursive: true });
@@ -81,8 +93,51 @@ export function maskKey(key) {
   return `${key.slice(0, 6)}••••••${key.slice(-4)}`;
 }
 
+export function compatBaseURL() {
+  return String(process.env.COMPAT_BASE_URL || '').replace(/\/+$/, '');
+}
+
+/**
+ * 自定义 OpenAI 兼容网关（全球用户可指向 OpenAI / OpenRouter / Groq / 自建 OneAPI 等）。
+ * 通过 COMPAT_BASE_URL + COMPAT_API_KEY + COMPAT_MODELS（逗号分隔模型名）配置；
+ * 未配置时返回 null，不影响内置 11NLP 供应商。
+ */
+export function compatConfig() {
+  const baseURL = compatBaseURL();
+  const apiKey = String(process.env.COMPAT_API_KEY || '');
+  const models = String(process.env.COMPAT_MODELS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!baseURL || !apiKey || !models.length) return null;
+  return {
+    id: 'compat',
+    name: '自定义网关',
+    vendor: 'OpenAI Compatible',
+    accent: '#9B8CFF',
+    note: '通过 COMPAT_BASE_URL / COMPAT_API_KEY / COMPAT_MODELS 配置',
+    keyEnv: 'COMPAT_API_KEY',
+    baseURL,
+    apiKey,
+    models: models.map((id) => ({
+      id,
+      label: id,
+      contextWindow: 128000,
+      maxOutput: 32768,
+      supports: ['chat', 'stream'],
+      price: { in: 0, out: 0 },
+      speed: 'unknown',
+      tier: '自定义',
+    })),
+  };
+}
+
 /** 服务端可用的 provider 对象（含明文 key，切勿发送给客户端） */
 export function getProvider(providerId) {
+  if (providerId === 'compat') {
+    const compat = compatConfig();
+    return compat ? { ...compat, baseURL: compat.baseURL, apiKey: process.env.COMPAT_API_KEY } : null;
+  }
   const catalog = loadCatalog();
   const provider = catalog.providerById.get(providerId);
   if (!provider) return null;
@@ -95,7 +150,7 @@ export function getProvider(providerId) {
 
 export function listProviders() {
   const catalog = loadCatalog();
-  return catalog.providers.map((p) => ({
+  const list = catalog.providers.map((p) => ({
     id: p.id,
     name: p.name,
     vendor: p.vendor,
@@ -106,6 +161,21 @@ export function listProviders() {
     keyMasked: maskKey(providerApiKey(p.id)),
     modelCount: p.models.length,
   }));
+  const compat = compatConfig();
+  if (compat) {
+    list.push({
+      id: 'compat',
+      name: '自定义网关（全球）',
+      vendor: 'OpenAI Compatible',
+      accent: compat.accent,
+      note: compat.note,
+      keyEnv: 'COMPAT_API_KEY',
+      hasKey: true,
+      keyMasked: maskKey(process.env.COMPAT_API_KEY || ''),
+      modelCount: compat.models.length,
+    });
+  }
+  return list;
 }
 
 export function getModel(providerId, modelId) {
@@ -119,11 +189,21 @@ export function roleChain(role, profile = config.defaultProfile) {
   const roleConfig = catalog.roles[role];
   if (!roleConfig) throw new Error(`未知角色: ${role}`);
   const chain = roleConfig[profile] || roleConfig[catalog.defaultProfile] || Object.values(roleConfig)[0];
-  return chain.map(([providerId, modelId]) => {
+  const candidates = chain.map(([providerId, modelId]) => {
     const entry = getModel(providerId, modelId);
     if (!entry) throw new Error(`模型目录缺少 ${providerId}:${modelId}`);
     return { providerId, modelId, provider: entry.provider, model: entry.model };
   });
+  // 全球可用：把自定义 OpenAI 兼容网关追加为兜底候选（图像生成角色除外）
+  if (role !== 'image') {
+    const compat = compatConfig();
+    if (compat) {
+      for (const model of compat.models) {
+        candidates.push({ providerId: 'compat', modelId: model.id, provider: compat, model });
+      }
+    }
+  }
+  return candidates;
 }
 
 export function listProfiles() {
