@@ -8,7 +8,7 @@
 - **运行**：`node server.mjs` → `http://127.0.0.1:8787`（同时绑定 0.0.0.0 供手机局域网访问）。
 - **技术栈**：Node.js 26（本机 `C:\Program Files\nodejs\node.exe`），后端只用 `node:` 内置模块 + 原生 `fetch`；前端原生 ES Modules + 手写 CSS，无框架、无构建、无 CDN、无 npm install。
 - **UI 语言**：全部简体中文；深色专业风；桌面 + 手机响应式。
-- **模型网关**：11NLP，OpenAI 兼容，`https://www.11nlp.com/v1`，5 组 Key 在 `.env`（`src/config.mjs` 读取）。
+- **模型网关**：gateway，OpenAI 兼容，`http://127.0.0.1:9/v1`，5 组 Key 在 `.env`（`src/config.mjs` 读取）。
 - **已验证能力**（2026-12-06 探针）：
   - DeepSeek ✅ chat/stream/tools；ChatGPT ✅ chat/stream/tools；Gemini ✅（偶发 429）；Grok ✅ chat/tools/vision/图像生成。
   - **Claude 分组受限**：直连返回 403（内容策略/客户端限制），`src/config/models.json` 已标 `restricted: true`，默认路由跳过，UI 显示"受限"。

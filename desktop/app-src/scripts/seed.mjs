@@ -164,7 +164,7 @@ function buildProductProfile() {
     '- 手机控制与手机访问：ADB 设备镜像与快捷操作；手机浏览器同 Wi-Fi 访问；可添加到主屏幕（PWA）。',
     '',
     '## 模型网关与路由说明',
-    '- 网关：11NLP（OpenAI 兼容），地址 https://www.11nlp.com/v1，5 组 Key 配置在 .env（只由 src/config.mjs 读取，永不回传客户端）。',
+    '- 网关：gateway（OpenAI 兼容），地址 http://127.0.0.1:9/v1，5 组 Key 配置在 .env（只由 src/config.mjs 读取，永不回传客户端）。',
     '- 已验证：DeepSeek、ChatGPT、Gemini、Grok 支持对话/流式/工具（Gemini 偶发 429 限流）。',
     '- Claude 分组受限：直连网关返回 403（内容策略/客户端限制），models.json 标记 restricted，默认路由自动跳过，界面显示"受限"。',
     '- 网关没有 embeddings 接口：因此 RAG 使用 BM25 词法检索 + LLM 查询扩展/重排，不声称使用向量检索。',

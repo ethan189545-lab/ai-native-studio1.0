@@ -95,7 +95,7 @@ if (Test-Path $plist) {
 Write-Host "  $macOut"
 
 Write-Host '[5/6] Create Windows payload zip'
-$winZip = Join-Path $dist 'AI-Native-Studio-1.0.0-Desktop-win-x64.zip'
+$winZip = Join-Path $dist 'AI-Native-Studio-1.3.0-Desktop-win-x64.zip'
 if (Test-Path $winZip) { Remove-Item $winZip -Force }
 Push-Location $winOut
 try { & $sevenZip a -tzip $winZip * -mx=7 | Out-Null } finally { Pop-Location }

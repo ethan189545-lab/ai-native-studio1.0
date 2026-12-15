@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Capability probe for the 11NLP relay gateway.
+ * Capability probe for the gateway relay gateway.
  * Checks per vendor key: /models, chat completions, streaming, tool calls,
  * embeddings, responses API, vision. Writes JSON results for the build.
  * Never prints full keys.
@@ -15,7 +15,7 @@ for (const line of readFileSync(join(root, '.env'), 'utf8').split(/\r?\n/)) {
   const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
   if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
 }
-const BASE = (env.NLP_BASE_URL || 'https://www.11nlp.com/v1').replace(/\/$/, '');
+const BASE = (env.NLP_BASE_URL || 'http://127.0.0.1:9/v1').replace(/\/$/, '');
 const PNG_1X1 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 

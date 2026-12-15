@@ -1,5 +1,5 @@
 {
-  "base": "https://www.11nlp.com/v1",
+  "base": "http://127.0.0.1:9/v1",
   "probedAt": "2026-12-06T08:19:23.492Z",
   "providers": {
     "Grok": {
@@ -102,7 +102,7 @@
           "claude-sonnet-5",
           "claude-haiku-4-5",
           "claude-haiku-5-5",
-          "11nlp-fable-5-2"
+          "gateway-fable-5-2"
         ]
       },
       "chat": {

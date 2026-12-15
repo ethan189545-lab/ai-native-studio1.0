@@ -862,6 +862,19 @@ function renderHeader() {
     badges.push({ tone: 'info', label: '本地 检测中', pulse: true });
   }
 
+  // v1.3：本地 5 模型模式标识（MODEL_PROFILE=auto|local|cloud）
+  const modelProfile = state?.health?.modelProfile;
+  if (modelProfile === 'local') {
+    const localCount = (state.health?.providers || []).filter((p) => p.local).length || 5;
+    badges.push({
+      tone: 'ok',
+      label: `本地模型 ${localCount}`,
+      title: '5 个本地 Ollama 模型已接管主页 5 个模型槽位（DeepSeek / ChatGPT / Claude / Gemini / Grok），数据不出本机',
+    });
+  } else if (modelProfile === 'cloud') {
+    badges.push({ tone: 'neutral', label: '云端模型', title: '当前使用云端 / 自定义网关模型目录，可在 .env 设置 MODEL_PROFILE=local 切换本地模型' });
+  }
+
   if (hosts) {
     badges.push({
       tone: hosts.length ? 'ok' : 'neutral',

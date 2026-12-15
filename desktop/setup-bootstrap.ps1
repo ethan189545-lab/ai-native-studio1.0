@@ -26,6 +26,17 @@ Expand-Archive -LiteralPath $zip -DestinationPath $installDir -Force
 $appExe = Join-Path $installDir 'AI Native Studio.exe'
 if (-not (Test-Path $appExe)) { throw "App executable missing: $appExe" }
 
+# 本地模型安装脚本（复制到安装目录 scripts\，方便用户直接运行）
+$bundleScripts = Join-Path $installDir 'resources\app\scripts'
+$stageScripts = Join-Path $installDir 'scripts'
+if (Test-Path $bundleScripts) {
+  New-Item -ItemType Directory -Force -Path $stageScripts | Out-Null
+  foreach ($f in @('setup-local-models.ps1', 'setup-local-models.sh', 'local-models.json', 'assemble-ollama-models.mjs')) {
+    $src = Join-Path $bundleScripts $f
+    if (Test-Path $src) { Copy-Item $src -Destination $stageScripts -Force }
+  }
+}
+
 Write-Host 'Preparing config directory...'
 $appData = Join-Path $env:APPDATA 'AI Native Studio'
 New-Item -ItemType Directory -Force -Path $appData | Out-Null
@@ -67,7 +78,7 @@ try {
   $regPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AINativeStudio'
   New-Item -Path $regPath -Force | Out-Null
   Set-ItemProperty -Path $regPath -Name DisplayName -Value 'AI Native Studio'
-  Set-ItemProperty -Path $regPath -Name DisplayVersion -Value '1.0.0'
+  Set-ItemProperty -Path $regPath -Name DisplayVersion -Value '1.3.0'
   Set-ItemProperty -Path $regPath -Name Publisher -Value 'AI Native Studio'
   Set-ItemProperty -Path $regPath -Name InstallLocation -Value $installDir
   Set-ItemProperty -Path $regPath -Name UninstallString -Value ('cmd.exe /c ""' + $uninstallCmd + '""')

@@ -65,7 +65,7 @@ set "APP_URL=http://127.0.0.1:%APP_PORT%"
 rem ---------- 3. 环境提示 ----------
 if not exist ".env" (
   echo   [提示] 未找到 .env：模型 Key 未配置，对话/评测等能力将不可用。
-  echo          请复制 .env 模板并填入 11NLP 的 5 组 Key，详见 README「快速开始」。
+  echo          请复制 .env 模板并填入 gateway 的 5 组 Key，详见 README「快速开始」。
 )
 if not exist "data\collections\kb_collections.json" (
   echo   [提示] 尚未写入演示数据，建议先执行：node scripts/seed.mjs

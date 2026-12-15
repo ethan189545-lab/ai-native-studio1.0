@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "mode": "local",
+  "runtime": "Ollama",
+  "ollamaBaseURL": "http://127.0.0.1:11434/v1",
+  "note": "AI Native Studio v1.3 本地模型清单：5 个槽位与主页展示的 5 个模型分组一一对应",
+  "models": [
+    {
+      "provider": "deepseek",
+      "providerName": "DeepSeek",
+      "model": "deepseek-r1:1.5b",
+      "label": "DeepSeek R1 1.5B（本地）",
+      "role": "规划 / 推理（planner 首选）",
+      "sizeGB": 1.1
+    },
+    {
+      "provider": "chatgpt",
+      "providerName": "ChatGPT",
+      "model": "qwen2.5:3b",
+      "label": "Qwen2.5 3B（本地）",
+      "role": "通用对话 / 工具调用（executor、subagent 首选）",
+      "sizeGB": 1.9
+    },
+    {
+      "provider": "claude",
+      "providerName": "Claude",
+      "model": "qwen2.5-coder:3b",
+      "label": "Qwen2.5 Coder 3B（本地）",
+      "role": "写作 / 代码 / 审查（critic、composer 首选）",
+      "sizeGB": 1.9
+    },
+    {
+      "provider": "gemini",
+      "providerName": "Gemini",
+      "model": "gemma3:1b",
+      "label": "Gemma 3 1B（本地）",
+      "role": "轻量问答 / 记忆 / 重排（memory、reranker 首选）",
+      "sizeGB": 0.8
+    },
+    {
+      "provider": "grok",
+      "providerName": "Grok",
+      "model": "llama3.2:3b",
+      "label": "Llama 3.2 3B（本地）",
+      "role": "通用对话 / 子代理（grok 槽位、备选执行）",
+      "sizeGB": 2.0
+    }
+  ]
+}

@@ -73,7 +73,7 @@ try {
   $regPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AINativeStudio'
   New-Item -Path $regPath -Force | Out-Null
   Set-ItemProperty -Path $regPath -Name DisplayName -Value 'AI Native Studio'
-  Set-ItemProperty -Path $regPath -Name DisplayVersion -Value '1.0.0'
+  Set-ItemProperty -Path $regPath -Name DisplayVersion -Value '1.3.0'
   Set-ItemProperty -Path $regPath -Name Publisher -Value 'AI Native Studio'
   Set-ItemProperty -Path $regPath -Name InstallLocation -Value $InstallDir
   Set-ItemProperty -Path $regPath -Name UninstallString -Value ('cmd.exe /c ""' + $uninstallCmd + '""')

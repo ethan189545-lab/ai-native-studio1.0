@@ -30,7 +30,7 @@ New-Item -ItemType Directory -Force -Path $appDest | Out-Null
 robocopy $appSrc $appDest /E /NFL /NDL /NJH /NJS /NP | Out-Null
 
 Write-Host '[3/4] 生成 payload zip'
-$payload = Join-Path $dist 'AI-Native-Studio-1.0.0-Desktop-win-x64.zip'
+$payload = Join-Path $dist 'AI-Native-Studio-1.3.0-Desktop-win-x64.zip'
 if (Test-Path $payload) { Remove-Item $payload -Force }
 Push-Location $winOut
 try { & $sevenZip a -tzip $payload * -mx=5 | Out-Null } finally { Pop-Location }

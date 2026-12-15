@@ -8,11 +8,47 @@ import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { networkInterfaces, platform, release } from 'node:os';
-import { config, listProviders } from './src/config.mjs';
+import { config, listProviders, setModelProfile, getModelProfile, localModelIds } from './src/config.mjs';
 import { createApi } from './src/http.mjs';
 import { db } from './src/db.mjs';
+import { clearHealthCache } from './src/platform/provider-health.mjs';
 
 const api = createApi();
+
+/**
+ * v1.3 模型模式：
+ *  - MODEL_PROFILE=local  → 强制本地 Ollama 目录（5 个本地模型）
+ *  - MODEL_PROFILE=cloud  → 强制云端/自定义网关目录
+ *  - 未设置 / auto        → 自动探测 Ollama，5 个本地模型齐全则用本地，否则云端
+ */
+async function detectModelProfile() {
+  const requested = String(process.env.MODEL_PROFILE || 'auto').toLowerCase();
+  if (requested === 'local' || requested === 'cloud') {
+    setModelProfile(requested);
+    return { profile: requested, source: 'env' };
+  }
+  const base = config.ollamaBaseURL.replace(/\/v1\/?$/, '');
+  try {
+    const res = await fetch(`${base}/api/tags`, { signal: AbortSignal.timeout(1500) });
+    if (res.ok) {
+      const data = await res.json();
+      const names = new Set((data.models || []).map((m) => String(m.name || m.model || '')));
+      const ids = localModelIds();
+      const available = ids.filter((id) => names.has(id) || names.has(`${id}:latest`));
+      if (ids.length && available.length === ids.length) {
+        setModelProfile('local');
+        return { profile: 'local', source: 'auto', available };
+      }
+      if (available.length) {
+        return { profile: 'cloud', source: 'auto', available, missing: ids.filter((id) => !available.includes(id)) };
+      }
+    }
+  } catch {
+    /* Ollama 未运行：回退云端 */
+  }
+  setModelProfile('cloud');
+  return { profile: 'cloud', source: 'auto' };
+}
 
 /** 局域网地址：过滤虚拟机/回环网卡，优先 Wi-Fi / 以太网，供手机访问 */
 function lanInterfaces() {
@@ -36,6 +72,7 @@ api.get('/api/health', async () => ({
   startedAt: config.startedAt,
   uptimeSec: Math.round(process.uptime()),
   routingProfile: config.defaultProfile,
+  modelProfile: getModelProfile(),
   providers: listProviders(),
 }));
 
@@ -54,6 +91,8 @@ api.get('/api/system', async () => {
     lanInterfaces: lans.map(({ name, address, url }) => ({ name, address, url })),
     primaryLanUrl: lanUrls[0] || null,
     relayBaseURL: config.relayBaseURL,
+    modelProfile: getModelProfile(),
+    ollamaBaseURL: config.ollamaBaseURL,
     dataDir: config.dataDir,
     workspaceDir: config.workspaceDir,
     startedAt: config.startedAt,
@@ -231,13 +270,19 @@ const banner = () => {
   console.log(`  本地:   http://127.0.0.1:${config.port}`);
   for (const u of lanUrls()) console.log(`  局域网: ${u}   ← 手机访问`);
   console.log(`  模型:   ${keysLine}`);
+  console.log(`  模式:   ${getModelProfile() === 'local' ? '本地 Ollama（5 个本地模型）' : '云端 / 自定义网关'}`);
   console.log(`  路由模块: ${loadReport.join(' | ')}`);
   console.log('');
 };
 
-server.listen(config.port, config.host, () => {
-  banner();
-});
+(async () => {
+  const mode = await detectModelProfile();
+  clearHealthCache();
+  console.log(`[model-profile] ${mode.profile} (${mode.source})${mode.available ? ` · 本地可用 ${mode.available.length}/${mode.available.length + (mode.missing?.length || 0)}` : ''}`);
+  server.listen(config.port, config.host, () => {
+    banner();
+  });
+})();
 
 let shuttingDown = false;
 function shutdown(signal) {

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "profile": "local",
+  "baseURLEnv": "OLLAMA_BASE_URL",
+  "defaultProfile": "balanced",
+  "profiles": [
+    { "id": "quality", "label": "质量优先", "description": "规划与审查用本地最强模型" },
+    { "id": "balanced", "label": "均衡", "description": "规划用推理模型、执行用通用模型（推荐）" },
+    { "id": "speed", "label": "速度优先", "description": "低延迟本地链路，适合轻量任务" },
+    { "id": "cost", "label": "成本优先", "description": "本地模型零成本，优先小模型" }
+  ],
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "vendor": "DeepSeek · 本地 Ollama",
+      "keyEnv": "OLLAMA_API_KEY",
+      "accent": "#4D7CFE",
+      "local": true,
+      "note": "本地 Ollama · deepseek-r1:1.5b（推理/规划）",
+      "models": [
+        { "id": "deepseek-r1:1.5b", "label": "DeepSeek R1 1.5B（本地）", "contextWindow": 65536, "maxOutput": 8192, "supports": ["chat", "stream", "reasoning"], "price": { "in": 0, "out": 0 }, "speed": "fast", "tier": "本地" }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI 槽位 · 本地 Ollama",
+      "keyEnv": "OLLAMA_API_KEY",
+      "accent": "#10A37F",
+      "local": true,
+      "note": "本地 Ollama · qwen2.5:3b（通用对话/工具调用，中文强）",
+      "models": [
+        { "id": "qwen2.5:3b", "label": "Qwen2.5 3B（本地）", "contextWindow": 32768, "maxOutput": 8192, "supports": ["chat", "stream", "tools"], "price": { "in": 0, "out": 0 }, "speed": "fast", "tier": "本地" }
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic 槽位 · 本地 Ollama",
+      "keyEnv": "OLLAMA_API_KEY",
+      "accent": "#D97757",
+      "local": true,
+      "note": "本地 Ollama · qwen2.5-coder:3b（写作/代码/审查）",
+      "models": [
+        { "id": "qwen2.5-coder:3b", "label": "Qwen2.5 Coder 3B（本地）", "contextWindow": 32768, "maxOutput": 8192, "supports": ["chat", "stream"], "price": { "in": 0, "out": 0 }, "speed": "fast", "tier": "本地" }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "vendor": "Google 槽位 · 本地 Ollama",
+      "keyEnv": "OLLAMA_API_KEY",
+      "accent": "#4285F4",
+      "local": true,
+      "note": "本地 Ollama · gemma3:1b（Google 系小模型，轻量/快速）",
+      "models": [
+        { "id": "gemma3:1b", "label": "Gemma 3 1B（本地）", "contextWindow": 32768, "maxOutput": 8192, "supports": ["chat", "stream"], "price": { "in": 0, "out": 0 }, "speed": "fast", "tier": "本地" }
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "vendor": "xAI 槽位 · 本地 Ollama",
+      "keyEnv": "OLLAMA_API_KEY",
+      "accent": "#B7A9FF",
+      "local": true,
+      "note": "本地 Ollama · llama3.2:3b（通用对话/工具调用）",
+      "models": [
+        { "id": "llama3.2:3b", "label": "Llama 3.2 3B（本地）", "contextWindow": 131072, "maxOutput": 8192, "supports": ["chat", "stream", "tools"], "price": { "in": 0, "out": 0 }, "speed": "fast", "tier": "本地" }
+      ]
+    }
+  ],
+  "roles": {
+    "planner": {
+      "quality": [["deepseek", "deepseek-r1:1.5b"], ["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"]],
+      "balanced": [["deepseek", "deepseek-r1:1.5b"], ["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"]],
+      "speed": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"], ["chatgpt", "qwen2.5:3b"]],
+      "cost": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]]
+    },
+    "executor": {
+      "quality": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "balanced": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "speed": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "cost": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]]
+    },
+    "critic": {
+      "quality": [["claude", "qwen2.5-coder:3b"], ["chatgpt", "qwen2.5:3b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "balanced": [["claude", "qwen2.5-coder:3b"], ["chatgpt", "qwen2.5:3b"], ["gemini", "gemma3:1b"]],
+      "speed": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]],
+      "cost": [["gemini", "gemma3:1b"]]
+    },
+    "composer": {
+      "quality": [["claude", "qwen2.5-coder:3b"], ["chatgpt", "qwen2.5:3b"], ["grok", "llama3.2:3b"]],
+      "balanced": [["claude", "qwen2.5-coder:3b"], ["chatgpt", "qwen2.5:3b"], ["grok", "llama3.2:3b"]],
+      "speed": [["chatgpt", "qwen2.5:3b"], ["gemini", "gemma3:1b"]],
+      "cost": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]]
+    },
+    "subagent": {
+      "quality": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"], ["grok", "llama3.2:3b"]],
+      "balanced": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"], ["grok", "llama3.2:3b"]],
+      "speed": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]],
+      "cost": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]]
+    },
+    "memory": {
+      "quality": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"], ["chatgpt", "qwen2.5:3b"]],
+      "balanced": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "speed": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "cost": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]]
+    },
+    "evalJudge": {
+      "quality": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"]],
+      "balanced": [["chatgpt", "qwen2.5:3b"], ["claude", "qwen2.5-coder:3b"]],
+      "speed": [["gemini", "gemma3:1b"], ["chatgpt", "qwen2.5:3b"]],
+      "cost": [["gemini", "gemma3:1b"]]
+    },
+    "reranker": {
+      "quality": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "balanced": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "speed": [["gemini", "gemma3:1b"], ["deepseek", "deepseek-r1:1.5b"]],
+      "cost": [["gemini", "gemma3:1b"]]
+    },
+    "image": {
+      "quality": [["grok", "llama3.2:3b"]],
+      "balanced": [["grok", "llama3.2:3b"]],
+      "speed": [["grok", "llama3.2:3b"]],
+      "cost": [["grok", "llama3.2:3b"]]
+    }
+  }
+}

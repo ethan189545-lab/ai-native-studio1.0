@@ -49,6 +49,81 @@ function waitForServer(port, timeoutMs = 45000) {
   });
 }
 
+/* ---------- v1.3 本地模型：启动时自动拉起 Ollama（local / auto 模式） ---------- */
+function readEnvValue(file, key) {
+  try {
+    const raw = fs.readFileSync(file, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
+      if (m && m[1] === key) return m[2].trim().replace(/^["']|["']$/g, '');
+    }
+  } catch {
+    /* ignore */
+  }
+  return '';
+}
+
+function probeOllama(base, timeoutMs = 1200) {
+  return new Promise((resolve) => {
+    try {
+      const u = new URL(`${base}/api/tags`);
+      const req = http.get({ host: u.hostname, port: u.port || 80, path: u.pathname, timeout: timeoutMs }, (res) => {
+        res.resume();
+        resolve(res.statusCode === 200);
+      });
+      req.on('error', () => resolve(false));
+      req.on('timeout', () => {
+        req.destroy();
+        resolve(false);
+      });
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function ensureOllama() {
+  const envFile = path.join(app.getPath('userData'), '.env');
+  const mode = String(process.env.MODEL_PROFILE || readEnvValue(envFile, 'MODEL_PROFILE') || 'auto').toLowerCase();
+  if (mode === 'cloud') return;
+  const base = String(
+    process.env.OLLAMA_BASE_URL || readEnvValue(envFile, 'OLLAMA_BASE_URL') || 'http://127.0.0.1:11434/v1',
+  ).replace(/\/v1\/?$/, '');
+  if (await probeOllama(base)) return;
+  const candidates = [
+    process.env.OLLAMA_EXE,
+    process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Programs', 'Ollama', 'ollama.exe') : '',
+    '/usr/local/bin/ollama',
+    '/opt/homebrew/bin/ollama',
+    '/usr/bin/ollama',
+  ].filter(Boolean);
+  const bin = candidates.find((p) => {
+    try {
+      return fs.existsSync(p);
+    } catch {
+      return false;
+    }
+  });
+  if (!bin) return;
+  try {
+    const child = spawn(bin, ['serve'], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+      env: { ...process.env, OLLAMA_HOST: base.replace(/^https?:\/\//, '') },
+    });
+    child.unref();
+  } catch {
+    return;
+  }
+  for (let i = 0; i < 30; i += 1) {
+    await sleep(500);
+    if (await probeOllama(base)) return;
+  }
+}
+
 function ensureUserEnv() {
   const userData = app.getPath('userData');
   fs.mkdirSync(userData, { recursive: true });
@@ -143,6 +218,7 @@ if (!gotLock) {
 
   app.whenReady().then(async () => {
     try {
+      await ensureOllama();
       await startServer();
       await createWindow();
     } catch (err) {
