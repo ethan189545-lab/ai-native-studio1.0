@@ -5,8 +5,8 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $dist = Join-Path $root 'dist'
-$payload = Join-Path $dist 'AI-Native-Studio-1.3.0-Desktop-win-x64.zip'
-$exe = Join-Path $dist 'AI-Native-Studio-1.3.0-Setup.exe'
+$payload = Join-Path $dist 'AI-Native-Studio-1.4.0-Desktop-win-x64.zip'
+$exe = Join-Path $dist 'AI-Native-Studio-1.4.0-Setup.exe'
 $cs = Join-Path $PSScriptRoot 'setup-launcher2.cs'
 $bootstrap = Join-Path $PSScriptRoot 'setup-bootstrap.ps1'
 $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"

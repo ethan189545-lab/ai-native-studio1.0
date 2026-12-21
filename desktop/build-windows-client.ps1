@@ -7,7 +7,7 @@ $winSrc = Join-Path $dist 'desktop-win\AI Native Studio-win32-x64'
 if (-not (Test-Path $winSrc)) { throw 'Windows app not built: run desktop\build-desktop.ps1 first' }
 
 # 1) payload（Setup.exe 用）
-$payload = Join-Path $dist 'AI-Native-Studio-1.3.0-Desktop-win-x64.zip'
+$payload = Join-Path $dist 'AI-Native-Studio-1.4.0-Desktop-win-x64.zip'
 if (-not (Test-Path $payload)) {
   Push-Location $winSrc
   try { & 'C:\Program Files\7-Zip\7z.exe' a -tzip $payload * -mx=5 | Out-Null } finally { Pop-Location }
@@ -15,7 +15,7 @@ if (-not (Test-Path $payload)) {
 
 # 2) 便携安装包（免 EXE）
 $stageRoot = Join-Path $dist 'windows-client'
-$stage = Join-Path $stageRoot 'AI-Native-Studio-1.3.0-win-x64'
+$stage = Join-Path $stageRoot 'AI-Native-Studio-1.4.0-win-x64'
 if (Test-Path $stageRoot) { Remove-Item $stageRoot -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item (Join-Path $winSrc '*') -Destination $stage -Recurse -Force
@@ -29,10 +29,10 @@ foreach ($file in @('setup-local-models.ps1', 'setup-local-models.sh', 'local-mo
   $src = Join-Path (Join-Path $root 'scripts') $file
   if (Test-Path $src) { Copy-Item $src -Destination $stageScripts -Force }
 }
-$zip = Join-Path $dist 'AI-Native-Studio-1.3.0-Windows-Client.zip'
+$zip = Join-Path $dist 'AI-Native-Studio-1.4.0-Windows-Client.zip'
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Push-Location $stageRoot
-try { & 'C:\Program Files\7-Zip\7z.exe' a -tzip $zip 'AI-Native-Studio-1.3.0-win-x64' -mx=5 | Out-Null } finally { Pop-Location }
+try { & 'C:\Program Files\7-Zip\7z.exe' a -tzip $zip 'AI-Native-Studio-1.4.0-win-x64' -mx=5 | Out-Null } finally { Pop-Location }
 
-Get-ChildItem $zip, (Join-Path $dist 'AI-Native-Studio-1.3.0-Setup.exe') -ErrorAction SilentlyContinue |
+Get-ChildItem $zip, (Join-Path $dist 'AI-Native-Studio-1.4.0-Setup.exe') -ErrorAction SilentlyContinue |
   Select-Object Name, @{n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } } | Format-Table -AutoSize

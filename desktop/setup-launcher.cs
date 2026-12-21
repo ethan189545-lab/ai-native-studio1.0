@@ -129,7 +129,7 @@ class Program
             using (RegistryKey k = Registry.CurrentUser.CreateSubKey(key))
             {
                 k.SetValue("DisplayName", "AI Native Studio");
-                k.SetValue("DisplayVersion", "1.3.0");
+                k.SetValue("DisplayVersion", "1.4.0");
                 k.SetValue("Publisher", "AI Native Studio");
                 k.SetValue("InstallLocation", installDir);
                 k.SetValue("UninstallString", "cmd.exe /c \"\"" + Path.Combine(installDir, "Uninstall AI Native Studio.cmd") + "\"\"");

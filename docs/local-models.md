@@ -66,7 +66,9 @@ OLLAMA_BASE_URL=http://127.0.0.1:11434/v1
 
 `.env` 位置：
 
-- Windows 桌面客户端：`%APPDATA%\AI Native Studio\.env`
+- Windows 桌面客户端（v1.3）：`%APPDATA%\AI Native Studio\.env`
+- Linux 桌面客户端（v1.4）：`~/.config/AI Native Studio/.env`
+- macOS 桌面客户端（v1.4）：`~/Library/Application Support/AI Native Studio/.env`
 - Linux 网页版：`~/.local/share/ai-native-studio-web/.env`
 - 源码 / Web 模式：项目根目录 `.env`
 
@@ -126,3 +128,12 @@ curl http://127.0.0.1:8787/api/models     # 每个 provider 的 health.status = 
 - Electron 桌面端自动拉起 Ollama；
 - 新增 `scripts/setup-local-models.ps1|sh` 一键安装 5 个模型；
 - 保留 v1.1 的云端 / 自定义网关（`COMPAT_*`）与代理（`PROXY_URL`）能力；`auto` 模式自动回退。
+
+## 9. v1.4 变更（Linux / macOS 桌面客户端）
+
+- 新增 **Linux x64 桌面客户端**（`AI-Native-Studio-1.4.0-linux-x64.tar.gz`，`bash install-linux.sh`）；
+- 新增 **macOS 桌面客户端**：Apple Silicon arm64 与 Intel x64 两个安装包（macOS 13+，`bash install-macos.command`）；
+- 与 v1.3 相同的 5 个本地模型与 `MODEL_PROFILE=auto|local|cloud` 逻辑；桌面端自动拉起 Ollama；
+- Linux 安装目录 `~/.local/share/ai-native-studio-app`；macOS 安装目录 `~/Applications/AI Native Studio.app`；
+- 客户端包内 `scripts/setup-local-models.sh` 可一键拉取 5 个本地模型（Linux 安装后位于
+  `~/.local/share/ai-native-studio-app/scripts/`；macOS 位于 `AI Native Studio.app/Contents/Resources/app/scripts/`）。

@@ -7,7 +7,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $dist = Join-Path $root 'dist'
 $cache = Join-Path $dist 'node-cache'
 $stageRoot = Join-Path $dist 'web-linux'
-$stage = Join-Path $stageRoot 'AI-Native-Studio-1.3.0-linux-web-x64'
+$stage = Join-Path $stageRoot 'AI-Native-Studio-1.4.0-linux-web-x64'
 $sevenZip = 'C:\Program Files\7-Zip\7z.exe'
 New-Item -ItemType Directory -Force -Path $cache | Out-Null
 
@@ -44,6 +44,6 @@ $bash = 'C:\Program Files\Git\bin\bash.exe'
 if (-not (Test-Path $bash)) { throw '需要 Git Bash 来生成 tar.gz' }
 $stagePosix = '/' + $stage.Replace('\', '/').Replace('C:', 'c')
 $distPosix = '/' + $dist.Replace('\', '/').Replace('C:', 'c')
-& $bash -lc "cd '$distPosix' && tar -czf 'AI-Native-Studio-1.3.0-linux-web-x64.tar.gz' 'web-linux/AI-Native-Studio-1.3.0-linux-web-x64' && ls -lh 'AI-Native-Studio-1.3.0-linux-web-x64.tar.gz'"
+& $bash -lc "cd '$distPosix' && tar -czf 'AI-Native-Studio-1.4.0-linux-web-x64.tar.gz' 'web-linux/AI-Native-Studio-1.4.0-linux-web-x64' && ls -lh 'AI-Native-Studio-1.4.0-linux-web-x64.tar.gz'"
 if ($LASTEXITCODE -ne 0) { throw 'tar 打包失败' }
-Write-Host "DONE: $dist\AI-Native-Studio-1.3.0-linux-web-x64.tar.gz" -ForegroundColor Green
+Write-Host "DONE: $dist\AI-Native-Studio-1.4.0-linux-web-x64.tar.gz" -ForegroundColor Green

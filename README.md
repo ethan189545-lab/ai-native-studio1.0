@@ -15,14 +15,14 @@
 | ![工作台](docs/screenshots/console.png) | ![AI 团队](docs/screenshots/agents.png) |
 
 - **License**：MIT（可自由使用、修改、商用，保留版权声明）
-- **版本**：v1.3.0（2026-12-15 · **5 个本地大模型** + 云端双模式）
+- **版本**：v1.4.0（2026-12-21 · **Linux / macOS 桌面客户端** + 5 个本地大模型 + 云端双模式）
 - **技术栈**：Node.js 22+（后端仅 `node:` 内置模块 + 原生 `fetch`）、原生 ES Modules + 手写 CSS（无框架 / 无构建 / 无 CDN / **零 npm 依赖**）
 - **模型网关**：5 个本地 Ollama 模型（DeepSeek / ChatGPT / Claude / Gemini / Grok 槽位）或任意 OpenAI 兼容云端网关，`MODEL_PROFILE=auto|local|cloud` 一键切换
 - **数据**：本机 `data/` 目录（JSON 文档存储），不出本机
 - **界面**：简体中文 · 深色专业风 · 桌面与手机响应式
 - **默认首页**：`#/overview` 公司运转台（多 Agent 组织视图，导航第一项）
 - **开箱即用**：工作区默认用户主目录、无需配置；联网搜索无需 API Key
-- **Windows 客户端**：`AI-Native-Studio-1.3.0-Setup.exe`（GitHub Release v1.3，Electron 原生窗口）
+- **桌面客户端**：Windows（v1.3 `Setup.exe`）、**Linux x64 与 macOS（Apple Silicon / Intel）v1.4**，Electron 原生窗口
 - **本地模型**：5 个 Ollama 模型（约 7.7GB）开箱即用，离线/零成本/数据不出本机 → [本地模型指南](docs/local-models.md)
 
 配套文档：[本地模型指南](docs/local-models.md) · [架构说明](docs/architecture.md) · [10 分钟演示脚本](docs/demo-guide.md) ·
@@ -106,18 +106,39 @@ AI Native Studio 把这套理念做成了一个**可双击运行的本地产品�
 
 | 平台 / 形态 | 版本 | 下载（GitHub Releases） | 安装 |
 |---|---|---|---|
-| **Windows 10/11 x64 · 桌面客户端** | **v1.3** | `AI-Native-Studio-1.3.0-Setup.exe`（或 `...-Windows-Client.zip`） | 双击安装 → 桌面 App 窗口（**含 5 个本地模型**） |
-| **Linux x64 · 网页版** | **v1.3** | `AI-Native-Studio-1.3.0-linux-web-x64.tar.gz` | 解压 → `bash install-web.sh`（内置 Node） |
-| **Linux 桌面客户端 / macOS 客户端** | 后续版本 | — | v1.1 已有 Linux 网页版；macOS 客户端在后续发布 |
+| **Windows 10/11 x64 · 桌面客户端** | **v1.3** | `AI-Native-Studio-1.3.0-Setup.exe`（或 `...-Windows-Client.zip`） | 双击安装 → 桌面 App 窗口 |
+| **Linux x64 · 桌面客户端** | **v1.4** | `AI-Native-Studio-1.4.0-linux-x64.tar.gz` | 解压 → `bash install-linux.sh` → 应用菜单启动 |
+| **macOS 13+ · Apple Silicon** | **v1.4** | `AI-Native-Studio-1.4.0-macos-arm64.tar.gz` | 解压 → `bash install-macos.command` |
+| **macOS 13+ · Intel** | **v1.4** | `AI-Native-Studio-1.4.0-macos-x64.tar.gz` | 解压 → `bash install-macos.command` |
+| **Linux x64 · 网页版** | **v1.3** | `AI-Native-Studio-1.3.0-linux-web-x64.tar.gz` | 解压 → `bash install-web.sh`（服务器/无桌面环境） |
 
 下载页：<https://github.com/ethan189545-lab/ai-native-studio1.0/releases>
+
+**Linux / macOS 桌面客户端安装（v1.4）**：
+
+```bash
+# Linux x64
+tar -xzf AI-Native-Studio-1.4.0-linux-x64.tar.gz
+cd AI-Native-Studio-1.4.0-linux-x64 && bash install-linux.sh
+
+# macOS（Apple Silicon 选 arm64；Intel 选 x64）
+tar -xzf AI-Native-Studio-1.4.0-macos-arm64.tar.gz
+cd AI-Native-Studio-1.4.0-macos-arm64 && bash install-macos.command
+```
+
+- Linux：装到 `~/.local/share/ai-native-studio-app`，创建应用菜单项；启动器自动带 `--no-sandbox`；需系统有 `libgtk-3` / `libnss3` / `libgbm1` / `libasound2`（主流桌面发行版自带）。
+- macOS：装到 `~/Applications/AI Native Studio.app`；未签名，首次打开若被拦 → 右键「打开」；脚本已尝试移除 quarantine 并修复可执行位。
+- 两者均**内置 5 个本地模型支持**（同 v1.3）：装好 Ollama 后运行安装包内 `scripts/setup-local-models.sh`（Linux：`~/.local/share/ai-native-studio-app/scripts/`；macOS：`~/Applications/AI Native Studio.app/Contents/Resources/app/scripts/`）或直接 `ollama pull` 5 个模型，重启 App 即自动切本地。
+- 架构：macOS 提供 Apple Silicon（arm64）与 Intel（x64）两包，要求 macOS 13+；Linux 为 x64（glibc 桌面发行版）。
 
 安装后：
 1. 首次启动会自动生成配置文件：
    - Windows 桌面版：`%APPDATA%\AI Native Studio\.env`
+   - Linux 桌面版：`~/.config/AI Native Studio/.env`
+   - macOS 桌面版：`~/Library/Application Support/AI Native Studio/.env`
    - Linux 网页版：`~/.local/share/ai-native-studio-web/.env`
    - 源码/Web 模式：项目根目录 `.env`
-2. 填入你的 OpenAI 兼容网关 API Key（或使用 `COMPAT_*` 自定义网关），重启即可。
+2. 默认 `MODEL_PROFILE=auto`：检测到 5 个本地 Ollama 模型就用本地（无需 Key）；否则回退云端（在 `.env` 填 Key / `COMPAT_*`）。
 3. 桌面版数据保存在用户数据目录 `data/`，网页版在项目/安装目录 `data/`。
 
 桌面版详细说明见 [desktop/README-DESKTOP.md](desktop/README-DESKTOP.md)。
@@ -127,12 +148,13 @@ AI Native Studio 把这套理念做成了一个**可双击运行的本地产品�
 ```powershell
 npm install
 powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build-win-client.ps1     # Windows 客户端 + Setup.exe + 便携包
+powershell -NoProfile -ExecutionPolicy Bypass -File desktop\build-unix-clients.ps1    # Linux x64 + macOS x64/arm64 客户端
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build-web-linux.ps1    # Linux 网页版（内置 Node）
 ```
 
 > Web 模式（浏览器/手机访问）仍可用：`node server.mjs` 或 `bash start.sh`。
 
-### 3.0.1 本地 5 模型（v1.3 新增，Ollama）
+### 3.0.1 本地 5 模型（v1.3 起，Ollama）
 
 v1.3 起，主页顶部的 **5 个模型槽位** 可全部由本机 Ollama 驱动，无需 API Key、离线可用、成本 $0：
 
@@ -166,7 +188,7 @@ bash scripts/setup-local-models.sh
 
 | 项目 | 要求 | 说明 |
 |---|---|---|
-| 操作系统 | Windows 10/11 x64；Linux x64；macOS 12+ | 安装包内置 Electron + Node 后端，普通用户无需 Node.js |
+| 操作系统 | Windows 10/11 x64（v1.3）；Linux x64、macOS 13+（Intel / Apple Silicon，v1.4） | 安装包内置 Electron + Node 后端，普通用户无需 Node.js |
 | Node.js（仅源码/Web 模式） | **22 或更高** | 检查：`node -v`；安装：<https://nodejs.org/> |
 | 模型 Key（云端模式） | 任意 OpenAI 兼容网关的 Key（5 组：DeepSeek / ChatGPT / Claude / Gemini / Grok） | 桌面版在用户数据目录 `.env` 配置；缺哪组就自动跳过哪家 |
 | 本地模型（v1.3） | [Ollama](https://ollama.com/download) + 5 个模型（约 7.7GB，推荐 8GB 显存） | 一键脚本 `scripts/setup-local-models.ps1`；不需要任何 Key |

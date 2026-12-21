@@ -158,6 +158,8 @@ bash scripts/setup-local-models.sh
 **模式切换**（`.env`）：`MODEL_PROFILE=auto`（默认，检测到 5 个本地模型即用本地，否则云端）/ `local`（强制本地）/ `cloud`（强制云端）。
 桌面客户端启动时会自动拉起 Ollama；本地模型目录为 `src/config/models.local.json`。
 
+![本地模型模式主页（v1.3）](docs/screenshots/overview-local.png)
+
 完整说明（映射、验证、常见问题、换成更大模型）见 **[docs/local-models.md](docs/local-models.md)**。
 
 ### 3.1 环境要求

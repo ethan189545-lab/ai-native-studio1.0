@@ -71,7 +71,7 @@ for (const sub of ['collections', 'uploads', 'workspace', 'backups']) {
 }
 
 export const config = {
-  version: '1.3.0',
+  version: '1.4.0',
   appName: 'AI Native Studio',
   root: ROOT,
   dataDir,
